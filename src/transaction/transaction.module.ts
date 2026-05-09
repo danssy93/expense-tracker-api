@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { TransactionController } from './transaction.controller';
+import { TransactionService } from './transaction.service';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Transaction } from 'src/database/entity/transaction.entity';
+import { Category } from 'src/database/entity/category.entity';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Transaction, Category])],
+  controllers: [TransactionController],
+  providers: [TransactionService],
+})
+export class TransactionModule {}
